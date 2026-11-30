@@ -40,6 +40,7 @@ runs:
       uses: chainguard-actions/actions-setup-node@60a70c7b6abd0ed3b7738418dc951cd75b45e0d0
       with:
         node-version: ${{ inputs.node-version }}
+
     - name: Install Render CLI
       shell: bash
       env:
@@ -49,6 +50,7 @@ runs:
         curl -fsSL "https://raw.githubusercontent.com/render-oss/cli/refs/tags/v${CLI_VERSION}/bin/install.sh" -o "$INSTALL_SCRIPT"
         sh "$INSTALL_SCRIPT"
         rm -f "$INSTALL_SCRIPT"
+
     - name: Trigger deploy with Render CLI
       shell: bash
       env:
@@ -57,6 +59,7 @@ runs:
         CI: true
       run: |
         render deploys create "$SERVICE_ID" --output text --confirm --wait
+
 branding:
   icon: 'play-circle'
   color: 'purple'
